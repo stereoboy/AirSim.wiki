@@ -5,6 +5,7 @@
 * visual studio 2017
 
 ### Build for Window 
+* Follow the manual: https://github.com/stereoboy/AirSim/blob/master/docs/build_windows.md
 * Need to pay attention to the following scripts
 ```
 clean_rebuild.bat
