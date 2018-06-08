@@ -35,6 +35,9 @@ c:\shared\unrealprojects\airsim\mavlinkcom\mavlink\mavlink_sha256.h : warning C4
   * Check C:\Users\dev\Documents\AirSim 
   * Check setting.md for detailed infos
 
+## Warning!!!
+* Don't Mix up Server Robot Type and Client Call Type
+  * If you select CAR in UE4 App, you must use `MultiRotorClient` not `CarClient` and vice versa.
 
 ## Debugging
 * Enable Plugin UE4 assets
