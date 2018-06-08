@@ -30,8 +30,11 @@ c:\shared\unrealprojects\airsim\mavlinkcom\mavlink\mavlink_sha256.h : warning C4
 
 ## Basic Control
 * Press "F1" Key for HELP
-* Why Recording is not working
-  * 
+* Recording
+  * Toggle "R" Button. No visual difference Record On/OFF
+  * Check C:\Users\dev\Documents\AirSim 
+  * Check setting.md for detailed infos
+
 
 ## Debugging
 * Enable Plugin UE4 assets
