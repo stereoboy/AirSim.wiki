@@ -79,4 +79,17 @@ void ASimHUD::setupInputBindings()
     UAirBlueprintLib::BindActionToKey("InputEventToggleAll", EKeys::Zero, this, &ASimHUD::inputEventToggleAll);
 }
 ```
-
+## ImageType (Plugins\AirSim\Source\AirLib\include\common\ImageCaptureBase.hpp)
+```
+    enum class ImageType : uint { //this indexes to array
+        Scene = 0, 
+        DepthPlanner, 
+        DepthPerspective,
+        DepthVis, 
+        DisparityNormalized,
+        Segmentation,
+        SurfaceNormals,
+        Infrared,
+        Count //must be last
+    };
+```
