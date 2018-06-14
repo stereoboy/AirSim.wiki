@@ -11,6 +11,38 @@
 
 ### Important code for module relation understanding
 ```
+// Relation btw Pawn and ASimHUD
+
+void ASimHUD::initializeSubWindows()
+{
+    auto wrapper = simmode_->getFpvVehiclePawnWrapper();
+    auto camera_count = wrapper->getCameraCount();
+
+    //setup defaults
+    if (camera_count > 0) {
+        subwindow_cameras_[0] = wrapper->getCamera(0);
+        subwindow_cameras_[1] = wrapper->getCamera(0); //camera_count > 3 ? 3 : 0
+        subwindow_cameras_[2] = wrapper->getCamera(0); //camera_count > 4 ? 4 : 0
+    }
+    else
+        subwindow_cameras_[0] = subwindow_cameras_[1] = subwindow_cameras_[2] = nullptr;
+
+
+    for (size_t window_index = 0; window_index < AirSimSettings::kSubwindowCount; ++window_index) {
+
+        const auto& subwindow_setting = AirSimSettings::singleton().subwindow_settings.at(window_index);
+
+        if (subwindow_setting.camera_id >= 0 && subwindow_setting.camera_id < camera_count)
+            subwindow_cameras_[subwindow_setting.window_index] = wrapper->getCamera(subwindow_setting.camera_id);
+        else
+            UAirBlueprintLib::LogMessageString("CameraID in <SubWindows> element in settings.json is invalid",
+                std::to_string(window_index), LogDebugLevel::Failure);
+    }
+
+}
+
+...
+// SimHUDWidget <-> PIPCamera's RenderTarget
 void ASimHUD::updateWidgetSubwindowVisibility()
 {
     for (int window_index = 0; window_index < AirSimSettings::kSubwindowCount; ++window_index) {
@@ -31,6 +63,7 @@ void ASimHUD::updateWidgetSubwindowVisibility()
 
 ...
 
+// Key Input Setup
 void ASimHUD::setupInputBindings()
 {
     UAirBlueprintLib::EnableInput(this);
