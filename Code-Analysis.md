@@ -3,7 +3,7 @@
 * AirSimGameMode
   * SimHUD
 * SimHUDWidget
-  * C++ Functions + BluePrint Functions
+  * C++ Functions + BluePrint Functions (http://api.unrealengine.com/INT/Programming/Introduction/index.html)
 * SimHUD
   * Create SimHUDWidget in ASimHUD::ASimHUD()
   * PAWN
