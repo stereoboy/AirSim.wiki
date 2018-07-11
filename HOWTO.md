@@ -39,6 +39,9 @@ c:\shared\unrealprojects\airsim\mavlinkcom\mavlink\mavlink_sha256.h : warning C4
 * Don't Mix up Server Robot Type and Client Call Type
   * If you select CAR in UE4 App, you must use `MultiRotorClient` not `CarClient` and vice versa.
 
+* ``` clang: error: invalid linker name in argument '-fuse-ld=lld' ```
+  * sudo apt-get install lld-5.0
+
 ## Debugging
 * Enable Plugin UE4 assets
   * click "View Options" button at the right bottom corner(v4.19)
